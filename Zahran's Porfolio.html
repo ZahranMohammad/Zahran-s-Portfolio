@@ -2,9 +2,10 @@
 <html>
 <head>
         <title> Zahran Muhammad Syafiq | Portfolio</title>
-        <link rel="stylesheet" href="Style Portfolio.css">
+        <link rel="stylesheet" href="Style Portfolio-rem.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
         <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
+        <meta name="viewport" content="width=1440, initial-scale=1.0">  
     </head>
     
 <body>
@@ -47,6 +48,7 @@
             <img src="Images/path1.png" alt=" " class="bg-plus">
     </div>
         <div class="black-gradient"></div>
+</div>
     </section>
 
                                                              <!--- About -->
@@ -82,6 +84,7 @@
                 Explore My Projects   <i class="fa-solid fa-long-arrow-right"></i>
             </a>
         </div>
+
     
     <div class="kotak-container">
         <div class="kotak1">
@@ -112,14 +115,105 @@
                 <p>Always curious, always<br>looking for solutions.</p>
             </div>
         </div>
+        </div>
     <div class="about-image">
-        <div class="kotak5"></div>
-        <img src="Images/zahran-sit.png" class="zahran-sit" alt="Zahran">
+        <img src="images/path2.png" class="path2" alt="Path 2">
+        <img src="Images/zahran-sit.png" style="transform: scaleX(-1);" class="zahran-sit" alt="Zahran">
     </div>
+    <div class="garis-vertikal"></div>
+    <div class="text-right-bottom">
+        <div class="first-text">
+            <h2>03+</h2>
+             <p>Years of Learning</p>
+        </div>
+        <div class="second-text">
+            <h2>10+</h2>
+            <p>Projects Completed</p>
+        </div>
+        <div class="third-text">
+            <h2>5+</h2>
+            <p>Committee Experiences</p>
         </div>
     </div>
-
+        </div>
     </section>
+                 <!-- ===== Projects ===== -->
+
+<section id="projects" class="projects-section">
+    <i class="fa-solid fa-code pj-deco"></i>
+
+    <div class="pj-inner">
+        <p class="pj-label">MY PROJECTS</p>
+
+        <div class="pj-header">
+            <h2 class="pj-title">Ideas into <span>Real Solutions.</span></h2>
+            <div class="pj-divider"></div>
+            <p class="pj-desc">
+                Here are some of the projects I've worked on, showcasing
+                my skills in web development, design, and problem-solving.
+            </p>
+        </div>
+
+        <div class="pj-filters">
+            <button class="pj-filter active" data-filter="all">All</button>
+            <button class="pj-filter" data-filter="web">Web Development</button>
+            <button class="pj-filter" data-filter="design">Design</button>
+            <button class="pj-filter" data-filter="other">Others</button>
+        </div>
+
+        <div class="pj-grid">
+
+            <article class="pj-card" data-category="web">
+                <div class="pj-thumb">
+                    <img src="Images/edutrack.png" alt="EduTrack" onerror="this.style.display='none'">
+                </div>
+                <div class="pj-body">
+                    <h3>EduTrack</h3>
+                    <p>A student productivity web app to manage study plans, track progress, and set goals.</p>
+                    <div class="pj-footer">
+                        <div class="pj-tags"><span>React</span><span>Tailwind CSS</span><span>Firebase</span></div>
+                        <a href="#" class="pj-link" target="_blank">View Project <i class="fa-solid fa-arrow-right"></i>    </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="pj-card" data-category="web">
+                <div class="pj-thumb">
+                    <img src="Images/quranly.png" alt="Quranly" onerror="this.style.display='none'">
+                </div>
+                <div class="pj-body">
+                    <h3>Quranly</h3>
+                    <p>A digital platform to make Quran learning more interactive and accessible.</p>
+                    <div class="pj-footer">
+                        <div class="pj-tags"><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span></div>
+                        <a href="#" class="pj-link" target="_blank">View Project <i class="fa-solid fa-arrow-right"></i>    </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="pj-card" data-category="web">
+                <div class="pj-thumb">
+                    <img src="Images/summit.png" alt="Summit" onerror="this.style.display='none'">
+                </div>
+                <div class="pj-body">
+                    <h3>Summit</h3>
+                    <p>A travel planning website to discover beautiful destinations around the world.</p>
+                    <div class="pj-footer">
+                        <div class="pj-tags"><span>React</span><span>Supabase</span><span>Mapbox</span></div>
+                        <a href="#" class="pj-link" target="_blank">View Project <i class="fa-solid fa-arrow-right"></i>    </a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="pj-more-wrap">
+            <a href="#" class="pj-more">Explore More Projects <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+
+    
     <script src="app.js"></script>
     <script>
         const navbar = document.querySelector('.navbar');

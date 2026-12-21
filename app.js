@@ -1,12 +1,58 @@
+const navbar = document.querySelector('.navbar');
 const hero = document.querySelector('.hero');
+let lastScroll = 0;
+let lockHide = false;
+
 function updateNavbar() {
+    const current = window.scrollY;
+
     const batas = hero.offsetHeight - navbar.offsetHeight;
-    navbar.classList.toggle('scrolled', window.scrollY > batas);
+    navbar.classList.toggle('scrolled', current > batas);
+
+    if (lockHide) {
+        lastScroll = current;
+        return;
+    }
+
+    if (Math.abs(current - lastScroll) < 8) return;
+
+    if (current > lastScroll && current > 100) {
+        navbar.classList.add('hide');
+    } else {
+        navbar.classList.remove('hide');
+    }
+
+    lastScroll = current <= 0 ? 0 : current;
 }
+
+window.addEventListener('scroll', updateNavbar);
+updateNavbar();
+
 document.querySelectorAll('.navbar a[href^="#"]').forEach(link => {
     link.addEventListener('click', () => {
+        lockHide = true;
         navbar.classList.remove('hide');
+        setTimeout(() => { lockHide = false; }, 900);
     });
 });
-navbar.addEventListener('mouseenter', () => navbar.classList.remove('hide'));
-if (Math.abs(current - lastScroll) < 8) return;
+//=================
+// Projects Section
+//=================
+
+// Filter kartu project (All / Web Development / Design / Others)
+(function () {
+    const filters = document.querySelectorAll('.pj-filter');
+    const cards = document.querySelectorAll('.pj-card');
+
+    filters.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filters.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const f = btn.dataset.filter;
+            cards.forEach(card => {
+                card.classList.toggle('is-hidden', f !== 'all' && card.dataset.category !== f);
+            });
+        });
+    });
+})();
