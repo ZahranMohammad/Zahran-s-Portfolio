@@ -56,3 +56,26 @@ document.querySelectorAll('.navbar a[href^="#"]').forEach(link => {
         });
     });
 })();
+
+//=================
+// Awards Section
+//=================
+// Kartu dan banner Awards muncul halus saat di-scroll ke layar
+(function () {
+    const section = document.querySelector('.awards-section');
+    if (!section) return;
+
+
+    section.classList.add('aw-ready');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('aw-show');
+                observer.unobserve(entry.target);   // animasi cukup sekali
+            }
+        });
+    }, { threshold: 0.15 });
+
+    section.querySelectorAll('.aw-reveal').forEach(el => observer.observe(el));
+})();
